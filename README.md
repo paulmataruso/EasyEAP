@@ -8,6 +8,7 @@
 
 Certificate-based Wi-Fi and wired 802.1X (EAP-TLS) for MSPs and IT teams. EasyEAP bundles a certificate authority,
 Active Directory groups, dynamic VLANs and FreeRADIUS, and runs them all from one multi-tenant console.
+Please be aware we are still in initial productions stage, this software is not production ready yet, but will be soon. 
 
 [![Release](https://img.shields.io/github/v/release/paulmataruso/EasyEAP?sort=semver&display_name=tag&style=flat-square&color=E2C477&labelColor=202326)](https://github.com/paulmataruso/EasyEAP/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/paulmataruso/EasyEAP/ci.yml?branch=main&style=flat-square&label=CI&labelColor=202326)](https://github.com/paulmataruso/EasyEAP/actions/workflows/ci.yml)
