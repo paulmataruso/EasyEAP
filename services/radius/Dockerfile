@@ -1,6 +1,6 @@
 # EasyEAP RADIUS: FreeRADIUS 3.2.10 + radius-agent (Python stdlib) + the TACACS+ service for device administration
 # (stdlib, plus Ubuntu's python3-ldap3 for AD logins).
-FROM freeradius/freeradius-server:3.2.10
+FROM freeradius/freeradius-server:3.2.11
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 python3-ldap3 tini ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
