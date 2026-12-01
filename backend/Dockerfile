@@ -1,7 +1,7 @@
 # EasyEAP API / worker image
 # python-gssapi (Kerberos for Group Policy autoenrollment, docs/plans/gpo-autoenrollment.md) has no Linux wheels: build
 # it here with the MIT Kerberos headers, and install only the wheel and the runtime library below.
-FROM python:3.13-slim AS gssapi
+FROM python:3.15-slim AS gssapi
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libkrb5-dev && rm -rf /var/lib/apt/lists/* \
  && pip wheel --no-cache-dir --wheel-dir /wheels 'gssapi>=1.9,<2'
 
@@ -12,7 +12,7 @@ COPY winlauncher /src
 RUN csc -nologo -deterministic -optimize+ -target:exe -platform:anycpu -win32manifest:/src/app.manifest \
       -out:/EasyEAP-Setup.exe /src/Launcher.cs
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 ARG INSTALL_DEV=0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 # pg_dump/pg_restore must match the server's major version (PostgreSQL 18), so the client comes from the PostgreSQL
